@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>디지털 나침반</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">2025 디지털정보격차 실태조사 기반</p>
+          <h1>디지털 나침반</h1>
+          <p class="lead">
+            짧은 진단으로 내 디지털 생활역량을 확인하고, 비슷한 집단의 조사 평균과
+            비교해 다음 학습 순서를 정합니다.
+          </p>
+        </div>
+        <div class="summary-panel" aria-label="데이터 요약">
+          <span>7개 조사 집단</span>
+          <strong>17,300명</strong>
+          <small>일반국민, 농어민, 장애인, 저소득층, 북한이탈주민, 결혼이민자, 고령층</small>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form id="assessment" class="assessment" autocomplete="off">
+          <div class="form-head">
+            <div>
+              <h2>진단 입력</h2>
+              <p>각 문항에 현재 자신과 가장 가까운 답을 선택하세요.</p>
+            </div>
+            <label class="field compact">
+              <span>비교 집단</span>
+              <select id="groupSelect" name="group"></select>
+            </label>
+          </div>
+
+          <div id="questions" class="question-list"></div>
+        </form>
+
+        <aside class="results" aria-live="polite">
+          <div class="result-top">
+            <div>
+              <p class="eyebrow">진단 결과</p>
+              <h2 id="overallScore">0점</h2>
+            </div>
+            <span id="resultBadge" class="badge">입력 대기</span>
+          </div>
+
+          <div class="meter" aria-hidden="true">
+            <span id="overallBar"></span>
+          </div>
+
+          <div id="domainResults" class="domain-results"></div>
+
+          <section class="prescription">
+            <h3>추천 학습 순서</h3>
+            <ol id="recommendations"></ol>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
